@@ -102,7 +102,11 @@ public class controleurPersonnage implements KeyListener{
                 else if (personnageJoueur.getDirection()== Direction.gauche && personnageJoueur.getAbscisse()-1 >= 0 ){
                     personnageJoueur.getArmeEquipee().attaquer(environnement.grille[personnageJoueur.getOrdonnee()][personnageJoueur.getAbscisse()-1], environnement);
                 }
-       
+                break ;
+                
+            case KeyEvent.VK_F :
+                personnageJoueur.getGadgetEquipe().utiliser(environnement, personnageJoueur);
+                
                  
         }
         

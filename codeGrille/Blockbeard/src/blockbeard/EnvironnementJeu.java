@@ -103,7 +103,7 @@ public class EnvironnementJeu {
     *
     *@author ADDADI Yanis
     */
-    private void destruction(Bloc bloc){
+    public void destruction(Bloc bloc){
         this.grille[bloc.getOrdonnee()][bloc.getAbscisse()] = null;
     }
     

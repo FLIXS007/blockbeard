@@ -137,6 +137,10 @@ public class Blockbeard {
         //System.out.println(jeu2);
 
         
+        
+        
+        // test controle attaque epee
+        /*
         Personnage personnage = new Personnage(0,2);
         EnvironnementJeu jeu = new EnvironnementJeu(4, 4, personnage);
         controleurPersonnage c = new controleurPersonnage(jeu);
@@ -151,9 +155,45 @@ public class Blockbeard {
         jeu.grille[2][1] = new Bloc(1, 2, TypeBloc.Bleu);
         System.out.println(jeu);
         FenetrePartie f = new FenetrePartie(c, "titre");
-       
+       */
         
         
+        // test controle attaque lance
+        /*
+        Personnage personnage = new Personnage(0,2);
+        EnvironnementJeu jeu = new EnvironnementJeu(4, 4, personnage);
+        controleurPersonnage c = new controleurPersonnage(jeu);
+        jeu.grille[3][0] = new Bloc(0, 3, TypeBloc.Bleu);
+        jeu.grille[3][3] = new Bloc(3, 3, TypeBloc.Bleu);
+        jeu.grille[3][2] = new Bloc(2, 3, TypeBloc.Bleu);
+        jeu.grille[2][2] = new Bloc(2, 2, TypeBloc.Bleu);
+        jeu.grille[1][2] = new Bloc(2, 1, TypeBloc.Bleu);
+        
+        
+        jeu.grille[3][1] = new Bloc(1, 3, TypeBloc.Bleu);
+        jeu.grille[2][1] = new Bloc(1, 2, TypeBloc.Bleu);
+        System.out.println(jeu);
+        FenetrePartie f = new FenetrePartie(c, "titre");
+        */
+        
+        
+        
+        Personnage personnage = new Personnage(0,2);
+        EnvironnementJeu jeu = new EnvironnementJeu(7, 4, personnage);
+        controleurPersonnage c = new controleurPersonnage(jeu);
+        jeu.grille[3][0] = new Bloc(0, 3, TypeBloc.Bleu);
+        jeu.grille[3][3] = new Bloc(3, 3, TypeBloc.Bleu);
+        jeu.grille[3][2] = new Bloc(2, 3, TypeBloc.Bleu);
+        jeu.grille[3][4] = new Bloc(4, 3, TypeBloc.Bleu);
+        jeu.grille[3][5] = new Bloc(5, 3, TypeBloc.Bleu);
+        jeu.grille[3][6] = new Bloc(6, 3, TypeBloc.Bleu);
+        
+        
+        jeu.grille[2][5] = new Bloc(5, 2, TypeBloc.Bleu);
+        jeu.grille[3][1] = new Bloc(1, 3, TypeBloc.Bleu);
+        
+        System.out.println(jeu);
+        FenetrePartie f = new FenetrePartie(c, "titre");
         
         
         
