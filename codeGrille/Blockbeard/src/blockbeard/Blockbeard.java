@@ -179,7 +179,7 @@ public class Blockbeard {
         
         //test grappin
         
-        
+        /*
         Personnage personnage = new Personnage(0,2);
         EnvironnementJeu jeu = new EnvironnementJeu(7, 4, personnage);
         controleurPersonnage c = new controleurPersonnage(jeu);
@@ -198,6 +198,33 @@ public class Blockbeard {
         
         System.out.println(jeu);
         FenetrePartie f = new FenetrePartie(c, "titre");
+        */
+        
+        
+        
+        
+        //Test Bottes
+        Personnage personnage = new Personnage(0,3);
+        EnvironnementJeu jeu = new EnvironnementJeu(7, 5, personnage);
+        controleurPersonnage c = new controleurPersonnage(jeu);
+        jeu.grille[4][0] = new Bloc(0, 4, TypeBloc.Bleu);
+        jeu.grille[4][3] = new Bloc(3, 4, TypeBloc.Bleu);
+        jeu.grille[4][2] = new Bloc(2, 4, TypeBloc.Bleu);
+        jeu.grille[4][4] = new Bloc(4, 4, TypeBloc.Bleu);
+        jeu.grille[4][5] = new Bloc(5, 4, TypeBloc.Bleu);
+        jeu.grille[4][6] = new Bloc(6, 4, TypeBloc.Bleu);
+        
+        
+        jeu.grille[3][5] = new Bloc(5, 3, TypeBloc.Bleu);
+        jeu.grille[4][1] = new Bloc(1, 4, TypeBloc.Bleu);
+        jeu.grille[2][5] = new Bloc(5, 2, TypeBloc.Rouge);
+        jeu.grille[3][4] = new Bloc(4, 3, TypeBloc.Rouge);
+        jeu.grille[1][5] = new Bloc(5, 1, TypeBloc.Rouge);
+
+        
+        System.out.println(jeu);
+        FenetrePartie f = new FenetrePartie(c, "titre");
+        
         
         
         

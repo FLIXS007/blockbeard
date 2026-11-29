@@ -20,7 +20,6 @@ public class Grappin extends Gadget {
         super();
         this.prixGemme = 75 ;
         this.prixPiece = 100 ;
-        this.debloque = true ;
     }
 
     
