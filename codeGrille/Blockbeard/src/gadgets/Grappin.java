@@ -39,6 +39,7 @@ public class Grappin extends Gadget {
                     TypeBloc tb = jeu.grille[ord][abs+2].getType() ;
                     jeu.destruction(jeu.grille[ord][abs+2]);
                     jeu.grille[ord][abs+1] = new Bloc(abs+1, ord, tb);
+                    jeu.chutesConsecutives(ord-1, abs+2);
                 }
             } 
         }
@@ -47,6 +48,7 @@ public class Grappin extends Gadget {
                  TypeBloc tb = jeu.grille[ord][abs-2].getType() ;
                     jeu.destruction(jeu.grille[ord][abs-2]);
                     jeu.grille[ord][abs-1] = new Bloc(abs-1, ord, tb);
+                    jeu.chutesConsecutives(ord-1, abs+2);
             }
             
         } 
