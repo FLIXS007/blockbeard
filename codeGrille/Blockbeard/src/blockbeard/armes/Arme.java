@@ -13,12 +13,13 @@ import blockbeard.EnvironnementJeu;
  * qui redéfiniront la méthode attaquer()
  * @author ddjol
  */
-public abstract class Arme {
+public abstract class Arme extends Objet{
     protected int degats ;
     protected int prixPiece, prixGemme ;
     protected boolean debloque  ;
 
-    public Arme() {
+    public Arme(int prixGemme) {
+        super(prixGemme);
         this.debloque = false;
     }
     

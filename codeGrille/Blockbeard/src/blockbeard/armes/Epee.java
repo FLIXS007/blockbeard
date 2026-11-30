@@ -15,8 +15,8 @@ import blockbeard.armes.Arme;
  */
 public class Epee extends Arme{
 
-    public Epee() {
-        super();
+    public Epee(int prixGemmes) {
+        super(prixGemmes);
         degats = 20 ; 
         int prixPiece = 0 ;
         int prixGemme = 0 ;
