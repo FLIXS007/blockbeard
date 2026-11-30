@@ -25,6 +25,8 @@ public class FenetrePartie extends JFrame{
         this.c = c;
         
         this.initComposants();
+        
+        
     }
     
     private void initComposants(){
@@ -33,8 +35,10 @@ public class FenetrePartie extends JFrame{
         this.setVisible(true);
         
         this.addKeyListener(c);
-        
+ 
     }
+    
+   
     
     
 }

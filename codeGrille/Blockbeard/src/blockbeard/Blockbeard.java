@@ -145,6 +145,7 @@ public class Blockbeard {
         EnvironnementJeu jeu = new EnvironnementJeu(4, 4, personnage);
         controleurPersonnage c = new controleurPersonnage(jeu);
         jeu.grille[3][0] = new Bloc(0, 3, TypeBloc.Bleu);
+        /*
         jeu.grille[3][3] = new Bloc(3, 3, TypeBloc.Bleu);
         jeu.grille[3][2] = new Bloc(2, 3, TypeBloc.Bleu);
         jeu.grille[2][2] = new Bloc(2, 2, TypeBloc.Bleu);
@@ -155,8 +156,13 @@ public class Blockbeard {
         jeu.grille[2][1] = new Bloc(1, 2, TypeBloc.Bleu);
         System.out.println(jeu);
         FenetrePartie f = new FenetrePartie(c, "titre");
-       */
         
+        while(!jeu.finPartie()){
+            //System.out.println("test");
+            jeu.grille[2][0] = new Bloc(0, 2, TypeBloc.Bleu);
+        }
+       
+        System.out.println("fin");
         
         // test controle attaque lance
         /*

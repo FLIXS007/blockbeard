@@ -73,6 +73,7 @@ public class Personnage {
         return pieces;
     }
 
+
     public Gadget getGadgetEquipe() {
         return gadgetEquipe;
     }
@@ -81,8 +82,6 @@ public class Personnage {
         this.gadgetEquipe = gadgetEquipe;
     }
      
-    
-    
-    
+
     
 }
