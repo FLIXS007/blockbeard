@@ -67,11 +67,5 @@ public class Personnage {
     public PorteMonnaiePiece getPieces() {
         return pieces;
     }
-     
-    
-    public void seDeplacer(){
-        
-    }
-    
     
 }

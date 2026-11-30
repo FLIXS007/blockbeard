@@ -244,7 +244,12 @@ public class EnvironnementJeu {
     }
 
     
-    
+    public boolean finPartie(){
+        int abscissePersonnage = personnageJoueur.getAbscisse();
+        int ordonneePersonnage = personnageJoueur.getOrdonnee();
+        
+        return getCase(abscissePersonnage, ordonneePersonnage) != null;
+    }
     
     
     
