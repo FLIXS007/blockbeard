@@ -53,7 +53,7 @@ public class BoutiqueMenu extends Magasin{
     }
 
     @Override
-    void vendre(Joueur joueur, Objet objetVendu) {
+    public void vendre(Joueur joueur, Objet objetVendu) {
         if(joueur.getGemmes().getSoldeGemme() > objetVendu.getPrixGemme()){
             String type;
             if (objetVendu instanceof Arme) {

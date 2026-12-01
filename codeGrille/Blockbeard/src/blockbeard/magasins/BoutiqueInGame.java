@@ -46,7 +46,7 @@ public class BoutiqueInGame extends Magasin{
     }
 
     @Override
-    void vendre(Joueur joueur, Objet objetVendu) {
+    public void vendre(Joueur joueur, Objet objetVendu) {
         if(joueur.getPieces().getSoldePiece()> objetVendu.getPrixGemme() && objetVendu instanceof Outil){   
             Outil outilVendu = (Outil) objetVendu;
             joueur.getPieces().depenserPiece(outilVendu.getPrixPiece());
