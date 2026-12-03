@@ -7,8 +7,19 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
+/**
+ * Dépôt Spring Data JPA pour accéder à l'inventaire des joueurs (table {@code "Possède"}).
+ *
+ * <p>Circuit des données :
+ * {@link fr.iutlyon1.krakenbyte.blockbeard_backend.service.BoutiqueService}
+ * {@literal <->} {@code PossedeRepository}
+ * {@literal <->} table {@code "Possède"} (PostgreSQL / Supabase).
+ *
+ * <p>La clé primaire utilisée pour {@code findById} et {@code existsById} est {@link PossedeId}.
+ */
 @Repository
 public interface PossedeRepository extends JpaRepository<Possede, PossedeId> {
 
+    /** Retourne tous les équipements possédés par un joueur donné (via {@code id.idPossesseur}). */
     List<Possede> findByIdIdPossesseur(Long idPossesseur);
 }

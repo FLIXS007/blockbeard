@@ -17,7 +17,19 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
+/**
+ * Service métier gérant le catalogue de la boutique, l'inventaire des joueurs,
+ * les achats (avec débit du porte-monnaie) et l'équipement des objets.
+ *
+ * <p>Circuit des données :
+ * Jeu (boutique) ou interface web
+ * {@literal ->} {@link fr.iutlyon1.krakenbyte.blockbeard_backend.controller.BoutiqueController}
+ * {@literal ->} {@code BoutiqueService}
+ * {@literal ->} {@link EquipementRepository}, {@link PossedeRepository} et {@link JoueurRepository}
+ * {@literal ->} tables {@code "Équipements"}, {@code "Possède"} et {@code "Joueur"} (Supabase).
+ */
 @Service
 public class BoutiqueService {
 
@@ -35,6 +47,7 @@ public class BoutiqueService {
         this.joueurRepository = joueurRepository;
     }
 
+    /** Convertit une entité {@link Equipement} en fiche article pour le catalogue. */
     private EquipementResponse toEquipementResponse(Equipement equipement) {
         return new EquipementResponse(
                 equipement.getIdEquipement(),
@@ -46,6 +59,7 @@ public class BoutiqueService {
         );
     }
 
+    /** Convertit une ligne d'inventaire {@link Possede} en réponse combinant l'objet et son état {@code estEquipe}. */
     private InventaireItemResponse toInventaireResponse(Possede possede) {
         Equipement equipement = possede.getEquipement();
         return new InventaireItemResponse(
@@ -57,6 +71,10 @@ public class BoutiqueService {
         );
     }
 
+    /**
+     * Retourne les équipements du catalogue, soit en entier, soit filtrés par catégorie
+     * ({@code "arme"}, {@code "outil"} ou {@code "cosmétique"}).
+     */
     public List<EquipementResponse> getCatalogue(String typeEquipement) {
         List<Equipement> equipements;
         if (typeEquipement == null || typeEquipement.isBlank()) {
@@ -72,6 +90,7 @@ public class BoutiqueService {
         return resultat;
     }
 
+    /** Retourne tous les équipements possédés par un joueur précis. */
     public List<InventaireItemResponse> getInventaireJoueur(Long idJoueur) {
         if (!joueurRepository.existsById(idJoueur)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Joueur introuvable.");
@@ -84,23 +103,34 @@ public class BoutiqueService {
         return inventaire;
     }
 
+    /**
+     * Achète un équipement en pièces d'or : vérifie que le joueur ne le possède pas déjà,
+     * vérifie son solde, débite son porte-monnaie et ajoute l'objet à son inventaire.
+     *
+     * <p>L'annotation {@code @Transactional} évite qu'un joueur soit débité sans recevoir l'objet
+     * en cas d'incident lors de l'enregistrement.
+     */
     @Transactional
     public InventaireItemResponse acheterEquipement(ActionEquipementRequest request) {
+        // 1. Validation des identifiants reçus
         if (request == null || request.idJoueur() == null || request.idEquipement() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "L'identifiant du joueur et de l'équipement sont obligatoires.");
         }
 
+        // 2. Récupération du joueur et de l'équipement en base
         Joueur joueur = joueurRepository.findById(request.idJoueur())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Joueur introuvable."));
 
         Equipement equipement = equipementRepository.findById(request.idEquipement())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Équipement introuvable."));
 
+        // 3. Vérification qu'il ne possède pas déjà cet article
         PossedeId possedeId = new PossedeId(joueur.getIdJoueur(), equipement.getIdEquipement());
         if (possedeRepository.existsById(possedeId)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Le joueur possède déjà cet équipement.");
         }
 
+        // 4. Contrôle du porte-monnaie du joueur
         long soldeActuel = joueur.getPorteMonnaie() != null ? joueur.getPorteMonnaie() : 0L;
         long prixPiece = equipement.getPrixEquipementPiece() != null ? equipement.getPrixEquipementPiece() : 0L;
 
@@ -108,6 +138,7 @@ public class BoutiqueService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Solde de pièces insuffisant.");
         }
 
+        // 5. Débit des pièces et ajout de l'objet dans la table "Possède" (non équipé par défaut)
         joueur.setPorteMonnaie(soldeActuel - prixPiece);
         joueurRepository.save(joueur);
 
@@ -117,25 +148,33 @@ public class BoutiqueService {
         return toInventaireResponse(sauvegarde);
     }
 
+    /**
+     * Équipe un objet déjà présent dans l'inventaire du joueur en déséquipant d'abord
+     * tout autre objet de la même catégorie (une seule arme, un seul outil, un seul cosmétique actif).
+     */
     @Transactional
     public InventaireItemResponse equiperObjet(ActionEquipementRequest request) {
         if (request == null || request.idJoueur() == null || request.idEquipement() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "L'identifiant du joueur et de l'équipement sont obligatoires.");
         }
 
+        // 1. Vérification que l'objet appartient bien au joueur
         PossedeId possedeId = new PossedeId(request.idJoueur(), request.idEquipement());
         Possede objetAEquiper = possedeRepository.findById(possedeId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cet équipement n'est pas dans l'inventaire du joueur."));
 
         String typeCible = objetAEquiper.getEquipement().getTypeEquipement();
 
+        // 2. Déséquipement des autres objets du même type actuellement portés
         for (Possede possede : possedeRepository.findByIdIdPossesseur(request.idJoueur())) {
-            if (possede.getEquipement().getTypeEquipement().equals(typeCible) && Boolean.TRUE.equals(possede.getEstEquipe())) {
+            if (Objects.equals(possede.getEquipement().getTypeEquipement(), typeCible)
+                    && Boolean.TRUE.equals(possede.getEstEquipe())) {
                 possede.setEstEquipe(false);
                 possedeRepository.save(possede);
             }
         }
 
+        // 3. Activation de l'équipement choisi et sauvegarde dans "Possède"
         objetAEquiper.setEstEquipe(true);
         Possede sauvegarde = possedeRepository.save(objetAEquiper);
 
