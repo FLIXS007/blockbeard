@@ -17,10 +17,8 @@ public class BottesFusee extends Gadget{
 
     
     
-    public BottesFusee(int prixGemme) {
-        super(prixGemme);
-        this.prixGemme = 600 ;
-        this.prixPiece = 110 ;
+    public BottesFusee() {
+        super(600, 110);
         this.nomObjet = "Botte Fusee" ;
 
     }

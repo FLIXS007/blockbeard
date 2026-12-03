@@ -26,8 +26,8 @@ public class Personnage {
     
     
     public Personnage(int abscisse, int ordonnee) {
-        this.armeEquipee = new LameBleue(150);
-        this.gadgetEquipe = new Grappin(300);
+        this.armeEquipee = new LameBleue();
+        this.gadgetEquipe = new Grappin();
         this.abscisse = abscisse;
         this.ordonnee = ordonnee;
         this.pieces = new PorteMonnaiePiece() ;

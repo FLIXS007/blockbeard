@@ -4,12 +4,8 @@
  */
 package blockbeard;
 
-import BlockbeardVue.FenetrePartie;
-import blockbeard.armes.Epee;
-import blockbeard.armes.Lance;
 import blockbeard.magasins.BoutiqueInGame;
 import blockbeard.magasins.BoutiqueMenu;
-import blockbeard.mouvementPersonnage.controleurPersonnage;
 
 /**
  *
@@ -236,8 +232,8 @@ public class Blockbeard {
         
         
         Joueur j = new Joueur();
-        j.getGemmes().setSoldeGemme(500);
-        j.getPieces().setSoldePiece(500);
+        j.getGemmes().setSoldeGemme(5000);
+        j.getPieces().setSoldePiece(5000);
         
         BoutiqueInGame big = new BoutiqueInGame(j);
         BoutiqueMenu bm = new BoutiqueMenu(j);
@@ -246,7 +242,7 @@ public class Blockbeard {
         System.out.println(j.getPersonnageJoueur().getArmeEquipee());
         
         //Test Récompenses quotidienne
-        
+        /*
         Joueur daryl = new Joueur() ;
         System.out.println(daryl);
         System.out.println("\n\n");
@@ -254,7 +250,7 @@ public class Blockbeard {
         rq.recupererRecompense(daryl);
         System.out.println(daryl);
         
-        
+        */
         
         
     }

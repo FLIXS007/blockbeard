@@ -14,11 +14,9 @@ import blockbeard.TypeBloc;
  */
 public class LameRouge extends Arme{
 
-    public LameRouge(int prixGemmes) {
-        super(prixGemmes);
+    public LameRouge() {
+        super(150, 0);
         degats = 20 ; 
-        int prixPiece = 0 ;
-        int prixGemme = 150 ;
         this.nomObjet = "Lame Rouge" ;
          
     }

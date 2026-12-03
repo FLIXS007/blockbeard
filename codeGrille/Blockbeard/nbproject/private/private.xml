@@ -2,29 +2,9 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-<<<<<<< HEAD
-        <group/>
-=======
         <group>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/armes/Outil.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/armes/Objet.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/gadgets/Gadget.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/RecompensesQuotidienne.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/Joueur.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/armes/Arme.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/armes/Lance.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/armes/Epee.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/armes/Massue.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/armes/Cosmétique.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/PorteMonnaieGemme.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/PorteMonnaiePiece.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/gadgets/Grappin.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/gadgets/BottesFusee.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/Personnage.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/armes/LameRouge.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/Blockbeard.java</file>
-            <file>file:/F:/SAE%20S3/SAE_code/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/armes/LameBleue.java</file>
+            <file>file:/C:/Users/yanis/OneDrive/Bureau/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/Blockbeard.java</file>
+            <file>file:/C:/Users/yanis/OneDrive/Bureau/sae_s3_s4_g1/codeGrille/Blockbeard/src/blockbeard/armes/LameBleue.java</file>
         </group>
->>>>>>> d0afa6db88893f8d5d948d590d082e83d6c7d2b8
     </open-files>
 </project-private>

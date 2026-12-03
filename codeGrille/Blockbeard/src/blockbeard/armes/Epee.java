@@ -15,11 +15,9 @@ import blockbeard.armes.Arme;
  */
 public class Epee extends Arme{
 
-    public Epee(int prixGemmes) {
-        super(prixGemmes);
+    public Epee() {
+        super(0, 0);
         degats = 20 ; 
-        int prixPiece = 0 ;
-        int prixGemme = 0 ;
         this.nomObjet = "Epee" ;
          
     }

@@ -1,21 +1,16 @@
 package blockbeard;
 
 
-import blockbeard.armes.Arme;
-import blockbeard.armes.Cosmétique;
-<<<<<<< HEAD
-import blockbeard.armes.Lance;
-=======
+
 import blockbeard.armes.LameBleue;
 import blockbeard.armes.LameRouge;
 import blockbeard.armes.Lance;
 import blockbeard.armes.Massue;
->>>>>>> d0afa6db88893f8d5d948d590d082e83d6c7d2b8
+
 import blockbeard.armes.Objet;
 import gadgets.BottesFusee;
 import gadgets.Grappin;
 import java.time.*;
-import java.time.chrono.ChronoLocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -53,14 +48,14 @@ public class Joueur {
         this.listesObjetsBloques.put("Gadget", new ArrayList<>());
         this.listesObjetsBloques.put("Cosmétique", new ArrayList<>());
         
-        this.listesObjetsBloques.get("Arme").add(new Lance(750)) ;
-        this.listesObjetsBloques.get("Arme").add(new Massue(350)) ;
-        this.listesObjetsBloques.get("Arme").add(new LameRouge(150)) ;
-        this.listesObjetsBloques.get("Arme").add(new LameBleue(150)) ;
+        this.listesObjetsBloques.get("Arme").add(new Lance()) ;
+        this.listesObjetsBloques.get("Arme").add(new Massue()) ;
+        this.listesObjetsBloques.get("Arme").add(new LameRouge()) ;
+        this.listesObjetsBloques.get("Arme").add(new LameBleue()) ;
         
         
-        this.listesObjetsBloques.get("Gadget").add(new Grappin(300)) ;
-        this.listesObjetsBloques.get("Gadget").add(new BottesFusee(600)) ;
+        this.listesObjetsBloques.get("Gadget").add(new Grappin()) ;
+        this.listesObjetsBloques.get("Gadget").add(new BottesFusee()) ;
     } 
     
     public Objet getObjetDebloque(String type, int indice){

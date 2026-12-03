@@ -13,26 +13,18 @@ import blockbeard.EnvironnementJeu;
  * qui redéfiniront la méthode attaquer()
  * @author ddjol
  */
-public abstract class Arme extends Objet{
+public abstract class Arme extends Outil{
     protected int degats ;
-    protected int prixPiece, prixGemme ;
 
-    public Arme(int prixGemme) {
-        super(prixGemme);
+    public Arme(int prixGemme, int prixPiece) {
+        super(prixGemme, prixPiece);
     }
     
 
     /*Prend en paramètre la position du bloc à détruire*/
     public abstract void attaquer(Bloc blocADetruire, EnvironnementJeu jeu ) ;
     
-    
-    public int getPrixPiece() {
-        return this.prixPiece;
-    }
 
-    public int getPrixGemme() {
-        return this.prixGemme;
-    }
 
   
 
