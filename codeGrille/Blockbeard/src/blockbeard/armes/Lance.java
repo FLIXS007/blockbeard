@@ -20,7 +20,7 @@ public class Lance extends Arme {
         super(prixGemmes);
         degats = 20 ; 
         this.prixPiece = 250 ;
-        this.prixGemme = 00 ;
+        //this.prixGemme = 00 ;
          
     }
     

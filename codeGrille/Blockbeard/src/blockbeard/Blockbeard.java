@@ -7,6 +7,8 @@ package blockbeard;
 import BlockbeardVue.FenetrePartie;
 import blockbeard.armes.Epee;
 import blockbeard.armes.Lance;
+import blockbeard.magasins.BoutiqueInGame;
+import blockbeard.magasins.BoutiqueMenu;
 import blockbeard.mouvementPersonnage.controleurPersonnage;
 
 /**
@@ -228,11 +230,19 @@ public class Blockbeard {
         jeu.grille[1][5] = new Bloc(5, 1, TypeBloc.Rouge);
 
         
-        System.out.println(jeu);
-        FenetrePartie f = new FenetrePartie(c, "titre");
+        //System.out.println(jeu);
+        //FenetrePartie f = new FenetrePartie(c, "titre");
         
         
+        Joueur j = new Joueur();
+        j.getGemmes().setSoldeGemme(500);
+        j.getPieces().setSoldePiece(500);
         
+        BoutiqueInGame big = new BoutiqueInGame(j);
+        BoutiqueMenu bm = new BoutiqueMenu(j);
+        bm.vendre(j, j.getObjetBloque("Arme", 0));
+        big.vendre(j, j.getObjetDebloque("Arme", 0));
+        System.out.println(j.getPersonnageJoueur().getArmeEquipee());
         
         
     }

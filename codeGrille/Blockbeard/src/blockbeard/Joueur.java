@@ -3,6 +3,7 @@ package blockbeard;
 
 import blockbeard.armes.Arme;
 import blockbeard.armes.Cosmétique;
+import blockbeard.armes.Lance;
 import blockbeard.armes.Objet;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -37,6 +38,8 @@ public class Joueur {
         this.listesObjetsBloques.put("Arme", new ArrayList<>());
         this.listesObjetsBloques.put("Gadget", new ArrayList<>());
         this.listesObjetsBloques.put("Cosmétique", new ArrayList<>());
+        
+        this.listesObjetsBloques.get("Arme").add(new Lance(100));
     }
     
     public Objet getObjetDebloque(String type, int indice){
