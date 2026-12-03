@@ -6,18 +6,19 @@ package gadgets;
 
 import blockbeard.EnvironnementJeu;
 import blockbeard.Personnage;
+import blockbeard.armes.Objet;
 
 /**
  *
  * @author ddjol
  */
-public abstract class Gadget {
+public abstract class Gadget extends Objet {
     protected int prixPiece, prixGemme ;
-    protected boolean debloque  ;
+
     
     
-    public Gadget(){
-        this.debloque = false ;
+    public Gadget(int prixGemme){
+        super(prixGemme);
     }
     
     

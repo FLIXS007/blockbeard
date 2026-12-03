@@ -9,6 +9,7 @@ package blockbeard.armes;
  * @author yanis
  */
 public abstract class Objet {
+    protected String nomObjet ;
     protected int prixGemme ;
 
     public Objet(int prixGemme) {
@@ -18,6 +19,16 @@ public abstract class Objet {
     public int getPrixGemme() {
         return prixGemme;
     }
+
+    @Override
+    public String toString() {
+        return  "nom : " + nomObjet ;
+    }
+    
+    
+    
+    
+    
     
     
     

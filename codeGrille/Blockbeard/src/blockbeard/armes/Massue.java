@@ -16,7 +16,8 @@ public class Massue extends Arme {
         super(prixGemmes);
         degats = 35 ; 
         int prixPiece = 0 ;
-        int prixGemme = 0 ;
+        int prixGemme = 350 ;
+        this.nomObjet = "Massue" ;
          
     }
     

@@ -210,7 +210,7 @@ public class Blockbeard {
         
         
         
-        
+        /*
         //Test Bottes
         Personnage personnage = new Personnage(0,3);
         EnvironnementJeu jeu = new EnvironnementJeu(7, 5, personnage);
@@ -230,8 +230,9 @@ public class Blockbeard {
         jeu.grille[1][5] = new Bloc(5, 1, TypeBloc.Rouge);
 
         
-        //System.out.println(jeu);
-        //FenetrePartie f = new FenetrePartie(c, "titre");
+        System.out.println(jeu);
+        FenetrePartie f = new FenetrePartie(c, "titre");
+        */
         
         
         Joueur j = new Joueur();
@@ -243,6 +244,17 @@ public class Blockbeard {
         bm.vendre(j, j.getObjetBloque("Arme", 0));
         big.vendre(j, j.getObjetDebloque("Arme", 0));
         System.out.println(j.getPersonnageJoueur().getArmeEquipee());
+        
+        //Test Récompenses quotidienne
+        
+        Joueur daryl = new Joueur() ;
+        System.out.println(daryl);
+        System.out.println("\n\n");
+        RecompensesQuotidienne rq = new RecompensesQuotidienne() ;
+        rq.recupererRecompense(daryl);
+        System.out.println(daryl);
+        
+        
         
         
     }
