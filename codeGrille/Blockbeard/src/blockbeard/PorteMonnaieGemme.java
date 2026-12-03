@@ -42,14 +42,13 @@ public class PorteMonnaieGemme {
     public void ajouterGemmeSelonScore(EnvironnementJeu jeu) {
         this.soldeGemme += (int) jeu.getScoreActuel() * 0.1;
     }
-
-    public void debloquerArme(Arme armeADebloquer) {
-        if (armeADebloquer.isDebloque() || !depenserGemmes(armeADebloquer.getPrixGemme())) {
-            System.out.println("Achat échoué !");
-        }
-        else {
-            armeADebloquer.setDebloque(true);
-        }
+    
+    
+    public void ajouterGemmes(int montant){
+        this.soldeGemme += montant ;
     }
+    
+
+    
 
 }

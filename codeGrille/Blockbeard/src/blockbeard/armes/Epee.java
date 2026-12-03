@@ -10,17 +10,17 @@ import blockbeard.EnvironnementJeu;
 import blockbeard.armes.Arme;
 
 /**
- * 
+ *  Arme qui inflige 20 dégats au bloc devant le personnage
  * @author ddjol
  */
 public class Epee extends Arme{
 
-    public Epee() {
-        super();
+    public Epee(int prixGemmes) {
+        super(prixGemmes);
         degats = 20 ; 
         int prixPiece = 0 ;
         int prixGemme = 0 ;
-        boolean debloque = true ;
+        this.nomObjet = "Epee" ;
          
     }
     

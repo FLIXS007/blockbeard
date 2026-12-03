@@ -26,13 +26,22 @@ elle ne devra pas avoir accès aux données du modèle.
 public class controleurPersonnage implements KeyListener{
 
     
-    EnvironnementJeu environnement;
+    public EnvironnementJeu environnement;
 
     public controleurPersonnage(EnvironnementJeu environnement) {
         this.environnement = environnement;
     }
     
-    private void sautPersonnage(Personnage personnage){
+    
+    /*
+    *Cette méthode permet de faire sauter le personnage au-dessus d'un bloc
+    *dans la direction du personnage. Le personnage ne peut sauter seulement
+    * au dessu d'un bloc.
+
+    *@author ADDADI Yanis
+    */
+    private void sautPersonnage(){
+        Personnage personnage = environnement.getPersonnageJoueur();
         Direction directionPersonnage = personnage.getDirection();
         
         int ordonnee = personnage.getOrdonnee();
@@ -49,11 +58,11 @@ public class controleurPersonnage implements KeyListener{
 
             if (abscisseBloc != -1) {
                 Bloc bloc = environnement.getCase(abscisseBloc, ordonnee);
-                ordonnee--;
+                
 
-                if (bloc != null && environnement.getCase(abscisseBloc, ordonnee) == null) {
+                if (bloc != null && environnement.getCase(abscisseBloc, nouvelleOrdonnee) == null) {
                     personnage.setAbscisse(abscisseBloc);
-                    personnage.setOrdonnee(ordonnee);
+                    personnage.setOrdonnee(nouvelleOrdonnee);
                 }
             }
         }
@@ -62,6 +71,27 @@ public class controleurPersonnage implements KeyListener{
         
     }
     
+    /*
+    *Cette méthode permet de faire tomber le personnage lorsqu'aucun bloc est
+    *en dessous de celui-ci.
+    *
+    *@author ADDADI Yanis
+    */
+    private void chutePersonnage(){
+        Personnage personnageJoueur = environnement.getPersonnageJoueur();
+        int ordonnee = personnageJoueur.getOrdonnee();
+        int abscisse = personnageJoueur.getAbscisse();
+        
+        if(ordonnee != environnement.getNbLignes()-1 && environnement.getCase(abscisse, ordonnee+1) == null){
+            int ordonneeDessous = ordonnee+1;
+            while(ordonneeDessous != environnement.getNbLignes() && environnement.getCase(abscisse, ordonneeDessous) == null){
+                ordonnee++;
+                ordonneeDessous++;
+            }
+            personnageJoueur.setOrdonnee(ordonnee);
+            //System.out.println(environnement);
+        }
+    }
     
     @Override
     public void keyTyped(KeyEvent e) {
@@ -73,10 +103,14 @@ public class controleurPersonnage implements KeyListener{
         
         int abscisse = personnageJoueur.getAbscisse();
         int ordonnee = personnageJoueur.getOrdonnee();
+        
+        /*
+        * Nous avons 3 cas: un déplacement à gauche, un déplacement à droite et un saut
+        */
         switch(e.getKeyCode()){
             
-            case KeyEvent.VK_SPACE:
-                sautPersonnage(personnageJoueur);
+            case KeyEvent.VK_SPACE: 
+                sautPersonnage();
                 break;
                 
             case KeyEvent.VK_LEFT:
@@ -84,7 +118,7 @@ public class controleurPersonnage implements KeyListener{
                     abscisse--;
                     personnageJoueur.setAbscisse(abscisse);
                 }
-                personnageJoueur.setDirection(Direction.gauche);
+                personnageJoueur.setDirection(Direction.gauche); //Modifier la direction à chaque itération offre un temps d'éxecution plus rapide
                 break;
                 
             case KeyEvent.VK_RIGHT:
@@ -117,16 +151,7 @@ public class controleurPersonnage implements KeyListener{
                 
                  
         }
-        
-        if(ordonnee != environnement.getNbLignes()-1 && environnement.getCase(abscisse, ordonnee+1) == null){
-            int ordonneeDessous = ordonnee+1;
-            while(ordonneeDessous != environnement.getNbLignes() && environnement.getCase(abscisse, ordonneeDessous) == null){
-                ordonnee++;
-                ordonneeDessous++;
-            }
-            personnageJoueur.setOrdonnee(ordonnee);
-            //System.out.println(environnement);
-        }
+        chutePersonnage();
         
         System.out.println(environnement);
     }

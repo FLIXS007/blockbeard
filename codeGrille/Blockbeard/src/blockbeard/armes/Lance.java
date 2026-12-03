@@ -16,11 +16,12 @@ import blockbeard.TypeBloc;
 public class Lance extends Arme {
     private Direction dir = Direction.gauche;
     
-    public Lance() {
-        super();
+    public Lance(int prixGemmes) {
+        super(prixGemmes);
         degats = 20 ; 
         this.prixPiece = 250 ;
-        this.prixGemme = 00 ;
+        this.prixGemme =750 ;
+        this.nomObjet = "Lance" ;
          
     }
     
