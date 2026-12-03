@@ -104,8 +104,8 @@ public class BoutiqueService {
     }
 
     /**
-     * Achète un équipement en pièces d'or : vérifie que le joueur ne le possède pas déjà,
-     * vérifie son solde, débite son porte-monnaie et ajoute l'objet à son inventaire.
+     * Achète un équipement en gemmes : vérifie que le joueur ne le possède pas déjà,
+     * vérifie son solde dans {@code porteMonnaie}, débite ses gemmes et ajoute l'objet à son inventaire.
      *
      * <p>L'annotation {@code @Transactional} évite qu'un joueur soit débité sans recevoir l'objet
      * en cas d'incident lors de l'enregistrement.
@@ -130,16 +130,16 @@ public class BoutiqueService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Le joueur possède déjà cet équipement.");
         }
 
-        // 4. Contrôle du porte-monnaie du joueur
+        // 4. Contrôle du porte-monnaie du joueur (en gemmes)
         long soldeActuel = joueur.getPorteMonnaie() != null ? joueur.getPorteMonnaie() : 0L;
-        long prixPiece = equipement.getPrixEquipementPiece() != null ? equipement.getPrixEquipementPiece() : 0L;
+        long prixGemmes = equipement.getPrixEquipementGemmes() != null ? equipement.getPrixEquipementGemmes() : 0L;
 
-        if (soldeActuel < prixPiece) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Solde de pièces insuffisant.");
+        if (soldeActuel < prixGemmes) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Solde de gemmes insuffisant.");
         }
 
-        // 5. Débit des pièces et ajout de l'objet dans la table "Possède" (non équipé par défaut)
-        joueur.setPorteMonnaie(soldeActuel - prixPiece);
+        // 5. Débit des gemmes et ajout de l'objet dans la table "Possède" (non équipé par défaut)
+        joueur.setPorteMonnaie(soldeActuel - prixGemmes);
         joueurRepository.save(joueur);
 
         Possede nouveauPossede = new Possede(joueur, equipement, false);
