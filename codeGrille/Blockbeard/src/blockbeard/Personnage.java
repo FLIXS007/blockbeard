@@ -6,6 +6,9 @@ package blockbeard;
 
 import blockbeard.armes.Arme;
 import blockbeard.armes.Epee;
+import gadgets.BottesFusee;
+import gadgets.Gadget;
+import gadgets.Grappin;
 
 /**
  *
@@ -13,6 +16,7 @@ import blockbeard.armes.Epee;
  */
 public class Personnage {
     private Arme armeEquipee ;
+    private Gadget gadgetEquipe ;
     private int abscisse, ordonnee ;
     private Direction direction ;
     private PorteMonnaiePiece pieces ;
@@ -20,7 +24,8 @@ public class Personnage {
     
     
     public Personnage(int abscisse, int ordonnee) {
-        this.armeEquipee = new Epee();
+        this.armeEquipee = new Epee(0);
+        this.gadgetEquipe = new Grappin();
         this.abscisse = abscisse;
         this.ordonnee = ordonnee;
         this.pieces = new PorteMonnaiePiece() ;
@@ -67,8 +72,16 @@ public class Personnage {
     public PorteMonnaiePiece getPieces() {
         return pieces;
     }
+
+
+    public Gadget getGadgetEquipe() {
+        return gadgetEquipe;
+    }
+
+    public void setGadgetEquipe(Gadget gadgetEquipe) {
+        this.gadgetEquipe = gadgetEquipe;
+    }
      
-    
-    
+
     
 }
