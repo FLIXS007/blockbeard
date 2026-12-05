@@ -52,7 +52,7 @@ public class PorteMonnaiePiece {
  
     
     public void acheterArme(Personnage perso ,Arme armeAchetee){
-        if ( !armeAchetee.isDebloque() ||!depenserPiece(armeAchetee.getPrixPiece())) {   
+        if ( !depenserPiece(armeAchetee.getPrixPiece())) {   
             System.out.println("Achat echoue !");
         }
         else{

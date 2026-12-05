@@ -10,17 +10,16 @@ import blockbeard.EnvironnementJeu;
 import blockbeard.TypeBloc;
 
 /**
- *La lance inflige des dégats aux 2 prochais blocs dans la direction du joueur
+ *La lance inflige des dégats aux 2 prochains blocs dans la direction du joueur
  * @author ddjol
  */
 public class Lance extends Arme {
     private Direction dir = Direction.gauche;
     
-    public Lance(int prixGemmes) {
-        super(prixGemmes);
+    public Lance() {
+        super(750, 250);
         degats = 20 ; 
-        this.prixPiece = 250 ;
-        this.prixGemme = 00 ;
+        this.nomObjet = "Lance" ;
          
     }
     

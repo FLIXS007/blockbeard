@@ -9,49 +9,26 @@ import blockbeard.Direction;
 import blockbeard.EnvironnementJeu;
 
 /**
- *  Patron de conception Stratégie, cette interface sera implementée par toutes les classes des armes du jeu
+ * Design Pattern Strategy, cette interface sera implementée par toutes les classes des armes du jeu
  * qui redéfiniront la méthode attaquer()
  * @author ddjol
  */
-public abstract class Arme extends Objet{
+public abstract class Arme extends Outil{
     protected int degats ;
-    protected int prixPiece, prixGemme ;
-    protected boolean debloque  ;
 
-    public Arme(int prixGemme) {
-        super(prixGemme);
-        this.debloque = false;
+    public Arme(int prixGemme, int prixPiece) {
+        super(prixGemme, prixPiece);
     }
     
 
-    /*Prend en paramètre la position du joueur*/
+    /*Prend en paramètre la position du bloc à détruire*/
     public abstract void attaquer(Bloc blocADetruire, EnvironnementJeu jeu ) ;
     
-    
-    public int getPrixPiece() {
-        return this.prixPiece;
-    }
 
-    public int getPrixGemme() {
-        return this.prixGemme;
-    }
 
-    public void setDebloque(boolean debloque) {
-        this.debloque = debloque;
-    }
+  
 
-    
-    
-
-    public boolean isDebloque() {
-        return debloque;
-    }
-
-    @Override
-    public String toString() {
-        return  "degats : " + degats + "\n debloque : " + debloque  ;
-    }
-    
+   
     
     
     

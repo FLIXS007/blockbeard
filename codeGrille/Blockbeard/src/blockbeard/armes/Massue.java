@@ -12,11 +12,10 @@ import blockbeard.EnvironnementJeu;
  * @author ddjol
  */
 public class Massue extends Arme {
-    public Massue(int prixGemmes) {
-        super(prixGemmes);
+    public Massue() {
+        super(350, 0);
         degats = 35 ; 
-        int prixPiece = 0 ;
-        int prixGemme = 0 ;
+        this.nomObjet = "Massue" ;
          
     }
     

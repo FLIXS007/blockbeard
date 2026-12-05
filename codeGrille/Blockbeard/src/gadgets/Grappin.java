@@ -17,9 +17,8 @@ import blockbeard.TypeBloc;
 public class Grappin extends Gadget {
 
     public Grappin() {
-        super();
-        this.prixGemme = 75 ;
-        this.prixPiece = 100 ;
+        super(300, 100);
+        this.nomObjet = "Grappin" ;
     }
 
     

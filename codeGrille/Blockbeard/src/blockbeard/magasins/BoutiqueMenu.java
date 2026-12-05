@@ -63,7 +63,7 @@ public class BoutiqueMenu extends Magasin{
             } else {
                 type = "Gadget";
             }
-            joueur.DebloquerObjet(type, objetVendu);
+            joueur.acheterObjet(type, objetVendu);
         }
     }
     

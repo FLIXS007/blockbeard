@@ -10,7 +10,7 @@ import blockbeard.EnvironnementJeu;
 import blockbeard.Personnage;
 
 /**
- *
+ *gadget qui permet de sauter 2 blocs de hauteur
  * @author ddjol
  */
 public class BottesFusee extends Gadget{
@@ -18,10 +18,8 @@ public class BottesFusee extends Gadget{
     
     
     public BottesFusee() {
-        super();
-        this.prixGemme = 100 ;
-        this.prixPiece = 110 ;
-        this.debloque = true ;
+        super(600, 110);
+        this.nomObjet = "Botte Fusee" ;
 
     }
 
