@@ -20,7 +20,7 @@ public abstract class Magasin {
         this.joueur = joueur;
     }
     
-    abstract void genererProduitsVendus();
+    public abstract void genererProduitsVendus();
    
     abstract void vendre(Joueur joueur, Objet objetVendu);
     

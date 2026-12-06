@@ -6,9 +6,8 @@ package blockbeard.magasins;
 
 import blockbeard.Joueur;
 import blockbeard.armes.Arme;
-import blockbeard.armes.Cosmétique;
 import blockbeard.armes.Objet;
-import blockbeard.armes.Outil;
+import gadgets.Gadget;
 import java.util.ArrayList;
 
 /**
@@ -23,13 +22,18 @@ public class BoutiqueInGame extends Magasin{
         listeProduitsVendus = new ArrayList<>();
     }
 
+    public ArrayList<Objet> getListeProduitsVendus() {
+        return listeProduitsVendus;
+    }
+
     @Override
-    void genererProduitsVendus() {
+    public void genererProduitsVendus() {
         int indice_aleatoire;
         int choixType;
         String type = null;
+        int compteur = 0;
         
-        for(int i = 0; i<3; i++){
+        while(compteur<3){
             choixType = (int) (1 + Math.random() * 2); 
             
             if(choixType == 1){
@@ -41,17 +45,38 @@ public class BoutiqueInGame extends Magasin{
             
             indice_aleatoire = (int) (Math.random() * joueur.getNbObjetsTypeDebloquees(type));
             
-            this.listeProduitsVendus.add(joueur.getObjetDebloque(type, indice_aleatoire));
+            if(!this.listeProduitsVendus.contains(joueur.getObjetDebloque(type, indice_aleatoire))){
+                this.listeProduitsVendus.add(joueur.getObjetDebloque(type, indice_aleatoire));
+                compteur++;
+            }
+  
         }
     }
 
     @Override
     public void vendre(Joueur joueur, Objet objetVendu) {
-        if(joueur.getPieces().getSoldePiece()> objetVendu.getPrixGemme() && objetVendu instanceof Outil){   
-            Outil outilVendu = (Outil) objetVendu;
-            joueur.getPieces().depenserPiece(outilVendu.getPrixPiece());
-            //joueur.getPersonnageJoueur().setOutilEquipee(outilVendu);
+        
+        Arme armeVendue = null;
+        Gadget gadgetVendu = null;
+        
+        if(objetVendu instanceof Arme){   
+            armeVendue = (Arme) objetVendu;
         }
+        else {
+            gadgetVendu = (Gadget) objetVendu;
+        }
+        
+        if (armeVendue != null && joueur.getPieces().getSoldePiece()> armeVendue.getPrixPiece()){
+            joueur.getPieces().depenserPiece(armeVendue.getPrixPiece());
+            joueur.getPersonnageJoueur().setArmeEquipee(armeVendue);
+        }
+        else if (gadgetVendu != null && joueur.getPieces().getSoldePiece()> gadgetVendu.getPrixPiece()){
+            joueur.getPieces().depenserPiece(gadgetVendu.getPrixPiece());
+            joueur.getPersonnageJoueur().setGadgetEquipe(gadgetVendu);
+        }
+        /*else{
+            System.out.println("solde insuffisant (pièces)");
+        }*/
     }
     
     
