@@ -6,6 +6,7 @@ package blockbeard;
 
 import blockbeard.magasins.BoutiqueInGame;
 import blockbeard.magasins.BoutiqueMenu;
+import com.sun.management.VMOption;
 
 /**
  *
@@ -17,9 +18,8 @@ public class Blockbeard {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        
+
         //TESTS
-        
         /*
         EnvironnementJeu jeu = new EnvironnementJeu(4, 4);
         System.out.println(jeu);
@@ -65,15 +65,12 @@ public class Blockbeard {
         jeu.destructionCombo(jeu.grille[1][1]);
         System.out.println(jeu);
         
-        */
-        
-        /* TEST ARMES */
-        /*
+         */
+ /* TEST ARMES */
+ /*
         /* TEST ARMES ET PORTE MONNAIE*/
-        
         //EnvironnementJeu jeu2 = new EnvironnementJeu(4, 4);
         //System.out.println(jeu2);
-        
         /*
         jeu2.grille[3][0] = new Bloc(0, 3, TypeBloc.Bleu);
         jeu2.grille[3][1] = new Bloc(1, 3, TypeBloc.Rouge);
@@ -81,8 +78,8 @@ public class Blockbeard {
         jeu2.grille[2][1] = new Bloc(1, 2, TypeBloc.Bleu);
         jeu2.grille[2][1] = new Bloc(1, 2, TypeBloc.Bleu);
 
-        */
-        /*
+         */
+ /*
         
         
         
@@ -94,8 +91,8 @@ public class Blockbeard {
         jeu2.grille[1][1] = new Bloc(1, 1, TypeBloc.Rouge);
         jeu2.grille[2][1] = new Bloc(1, 2, TypeBloc.Rouge);
         jeu2.grille[3][1] = new Bloc(1, 3, TypeBloc.Rouge);
-        */
-        /*
+         */
+ /*
         
         Personnage perso = new Personnage() ;
         Lance lance = new Lance();
@@ -111,32 +108,21 @@ public class Blockbeard {
         lance.attaquer(jeu2.grille[3][1], jeu2);  
         lance.attaquer(jeu2.grille[3][1], jeu2);  
         lance.attaquer(jeu2.grille[3][1], jeu2); 
-        */
-        
-        
-        
-        /*
+         */
+ /*
         perso.getArmeEquipee().attaquer(jeu2.grille[3][1], jeu2);   
         perso.getArmeEquipee().attaquer(jeu2.grille[3][1], jeu2);  
         perso.getArmeEquipee().attaquer(jeu2.grille[3][1], jeu2);  
         perso.getArmeEquipee().attaquer(jeu2.grille[3][1], jeu2);  
         perso.getArmeEquipee().attaquer(jeu2.grille[3][1], jeu2); 
-        */
-        
-        
-        
-        
-        /*
+         */
+ /*
         epee.attaquer(jeu2.grille[3][0], jeu2);   
         epee.attaquer(jeu2.grille[3][0], jeu2);  
         epee.attaquer(jeu2.grille[3][0], jeu2);  
         epee.attaquer(jeu2.grille[3][0], jeu2);  
         epee.attaquer(jeu2.grille[3][0], jeu2); */
         //System.out.println(jeu2);
-
-        
-        
-        
         // test controle attaque epee
         /*
         Personnage personnage = new Personnage(0,2);
@@ -178,11 +164,8 @@ public class Blockbeard {
         jeu.grille[2][1] = new Bloc(1, 2, TypeBloc.Bleu);
         System.out.println(jeu);
         FenetrePartie f = new FenetrePartie(c, "titre");
-        */
-        
-        
+         */
         //test grappin
-        
         /*
         Personnage personnage = new Personnage(0,2);
         EnvironnementJeu jeu = new EnvironnementJeu(7, 4, personnage);
@@ -202,11 +185,8 @@ public class Blockbeard {
         
         System.out.println(jeu);
         FenetrePartie f = new FenetrePartie(c, "titre");
-        */
-        
-        
-        
-        /*
+         */
+ /*
         //Test Bottes
         Personnage personnage = new Personnage(0,3);
         EnvironnementJeu jeu = new EnvironnementJeu(7, 5, personnage);
@@ -228,9 +208,9 @@ public class Blockbeard {
         
         System.out.println(jeu);
         FenetrePartie f = new FenetrePartie(c, "titre");
-        */
-        
-        
+         */
+        //TEST 1: déblocage et achat d'un objet
+        /*
         Joueur j = new Joueur();
         j.getGemmes().setSoldeGemme(5000);
         j.getPieces().setSoldePiece(5000);
@@ -240,7 +220,49 @@ public class Blockbeard {
         bm.vendre(j, j.getObjetBloque("Arme", 0));
         big.vendre(j, j.getObjetDebloque("Arme", 0));
         System.out.println(j.getPersonnageJoueur().getArmeEquipee());
+         */
+        //TEST 2 : tentative de déblocage sans solde suffisant
+        /*
+        Joueur j = new Joueur();
+        j.getGemmes().setSoldeGemme(0);
+        j.getPieces().setSoldePiece(5000);
         
+        BoutiqueMenu bm = new BoutiqueMenu(j);
+        bm.vendre(j, j.getObjetBloque("Arme", 0));
+         */
+        //TEST 3: tentative d'achat sans solde de pièces suffisant
+        /*
+        Joueur j = new Joueur();
+        j.getGemmes().setSoldeGemme(5000);
+        j.getPieces().setSoldePiece(0);
+        
+        BoutiqueMenu bm = new BoutiqueMenu(j);
+        BoutiqueInGame big = new BoutiqueInGame(j);
+        bm.vendre(j, j.getObjetBloque("Arme", 0));
+        big.vendre(j, j.getObjetDebloque("Arme", 0));
+        System.out.println(j.getPersonnageJoueur().getArmeEquipee());
+         */
+        //TEST 4: génération de produits vendus dans la boutique du menu
+        /*
+        Joueur j = new Joueur();
+        j.getGemmes().setSoldeGemme(5000);
+        j.getPieces().setSoldePiece(5000);
+
+        BoutiqueMenu bm = new BoutiqueMenu(j);
+        bm.genererProduitsVendus();
+        System.out.println(bm.getListesProduitsVendus());
+        bm.vendre(j, bm.getListesProduitsVendus().get("Arme").get(0)); //ATETNTION: vu queles objets vendus sont générés aléatoirement, il est possible qu'aucuen arme ne soit présente
+         */
+        //TEST 5: génération de produits vendus dans la boutique ingame
+        Joueur j = new Joueur();
+        j.getGemmes().setSoldeGemme(5000);
+        j.getPieces().setSoldePiece(5000);
+        BoutiqueInGame big = new BoutiqueInGame(j);
+        big.genererProduitsVendus();
+        System.out.println(big.getListeProduitsVendus());
+        big.vendre(j, big.getListeProduitsVendus().get(0));
+        System.out.println(j.getPersonnageJoueur().getArmeEquipee());
+
         //Test Récompenses quotidienne
         /*
         Joueur daryl = new Joueur() ;
@@ -250,9 +272,7 @@ public class Blockbeard {
         rq.recupererRecompense(daryl);
         System.out.println(daryl);
         
-        */
-        
-        
+         */
     }
-    
+
 }

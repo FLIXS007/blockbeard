@@ -19,6 +19,13 @@ public class BoutiqueMenu extends Magasin{
     
     private HashMap<String, ArrayList<Objet>> listesProduitsVendus;
     
+    
+    /*
+    *Cette méthode permet de créer la boutique du menu où le joueur pourra
+    *débloquer des armes, gadgets et cosmétiques en échange de gemmes.
+    *
+    *@params Joueur Il s'agit du joueur accédant au magasin
+    */
     public BoutiqueMenu(Joueur joueur) {
         super(joueur);
         listesProduitsVendus = new HashMap<>();
@@ -26,15 +33,29 @@ public class BoutiqueMenu extends Magasin{
         this.listesProduitsVendus.put("Gadget", new ArrayList<>());
         this.listesProduitsVendus.put("Cosmétique", new ArrayList<>());
     }
-
+    
+    /*
+    * Cette méthode permet d'obtenir la liste des produits vendus
+    */
+    public HashMap<String, ArrayList<Objet>> getListesProduitsVendus() {
+        return listesProduitsVendus;
+    }
+    
+    
+    /*
+    *Cette méthode permet de générer la liste des produits vendus. La boitique
+    *vend 3 armes, 3 gadgets et 3 cosmétiques. Ces objets sont choisis
+    *aléatoirement.
+    */
     @Override
     public void genererProduitsVendus() {
         
         int indice_aleatoire;
+        int compteur = 0;
         int choixType;
         String type = null;
         
-        for(int i = 0; i<3; i++){
+        while(compteur<3){
             choixType = (int) (1 + Math.random() * 3); 
             
             if(choixType == 1){
@@ -46,9 +67,14 @@ public class BoutiqueMenu extends Magasin{
             else
                 type= "Cosmétique";
             
-            indice_aleatoire = (int) (Math.random() * joueur.getNbObjetsTypeDebloquees(type));
+            indice_aleatoire = (int) (Math.random() * joueur.getNbObjetsTypeBloquees(type));
             
-            this.listesProduitsVendus.get(type).add(joueur.getObjetBloque(type, indice_aleatoire));
+            
+            if(!this.listesProduitsVendus.get(type).contains(joueur.getObjetBloque(type, indice_aleatoire))){
+                this.listesProduitsVendus.get(type).add(joueur.getObjetBloque(type, indice_aleatoire));
+                compteur++;
+            }
+            
         }
     }
 
@@ -65,6 +91,10 @@ public class BoutiqueMenu extends Magasin{
             }
             joueur.acheterObjet(type, objetVendu);
         }
+        /*
+        else{
+            System.out.println("solde insuffisant (gemmes)");
+        }*/
     }
     
     

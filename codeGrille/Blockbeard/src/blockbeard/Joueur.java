@@ -2,6 +2,7 @@ package blockbeard;
 
 
 
+import blockbeard.armes.Cosmétique;
 import blockbeard.armes.LameBleue;
 import blockbeard.armes.LameRouge;
 import blockbeard.armes.Lance;
@@ -53,9 +54,15 @@ public class Joueur {
         this.listesObjetsBloques.get("Arme").add(new LameRouge()) ;
         this.listesObjetsBloques.get("Arme").add(new LameBleue()) ;
         
+        this.listesObjetsDebloques.get("Arme").add(new Massue()) ;
+        this.listesObjetsDebloques.get("Arme").add(new LameRouge()) ;
+        this.listesObjetsDebloques.get("Gadget").add(new Grappin()) ;
+        this.listesObjetsDebloques.get("Arme").add(new LameBleue()) ;
         
         this.listesObjetsBloques.get("Gadget").add(new Grappin()) ;
         this.listesObjetsBloques.get("Gadget").add(new BottesFusee()) ;
+        
+        this.listesObjetsBloques.get("Cosmétique").add(new Cosmétique(0));
     } 
     
     public Objet getObjetDebloque(String type, int indice){
