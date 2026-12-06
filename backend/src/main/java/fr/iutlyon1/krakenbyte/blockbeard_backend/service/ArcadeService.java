@@ -54,10 +54,11 @@ public class ArcadeService {
     }
 
     /**
-     * Enregistre une nouvelle partie arcade et met à jour le meilleur score du joueur s'il est battu.
+     * Enregistre une nouvelle partie arcade, met à jour le meilleur score du joueur s'il est battu
+     * et crédite les éventuelles gemmes gagnées en fin de partie dans son porte-monnaie.
      *
      * <p>L'annotation {@code @Transactional} garantit que l'enregistrement de la partie,
-     * du lien dans {@code "A_joue"} et de l'éventuel nouveau record réussissent ensemble
+     * du lien dans {@code "A_joue"}, du nouveau record et du crédit de gemmes réussissent ensemble
      * ou sont annulés ensemble en cas d'erreur.
      */
     @Transactional
@@ -69,6 +70,9 @@ public class ArcadeService {
         if (request.score() == null || request.score() < 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le score doit être positif ou nul.");
         }
+        if (request.gemmesGagnees() != null && request.gemmesGagnees() < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Les gemmes gagnées doivent être positives ou nulles.");
+        }
 
         // 2. Récupération du joueur concerné dans la table "Joueur"
         Joueur joueur = joueurRepository.findById(request.idJoueur())
@@ -79,9 +83,18 @@ public class ArcadeService {
         nouvellePartie.getJoueurs().add(joueur);
         PartieModeArcade partieSauvegardee = partieModeArcadeRepository.save(nouvellePartie);
 
-        // 4. Mise à jour du record personnel si le score de cette partie est supérieur
+        // 4. Mise à jour du record personnel et/ou crédit des gemmes gagnées
+        boolean joueurModifie = false;
         if (joueur.getRecordArcade() == null || request.score() > joueur.getRecordArcade()) {
             joueur.setRecordArcade(request.score());
+            joueurModifie = true;
+        }
+        if (request.gemmesGagnees() != null && request.gemmesGagnees() > 0) {
+            long soldeActuel = joueur.getPorteMonnaie() != null ? joueur.getPorteMonnaie() : 0L;
+            joueur.setPorteMonnaie(soldeActuel + request.gemmesGagnees());
+            joueurModifie = true;
+        }
+        if (joueurModifie) {
             joueurRepository.save(joueur);
         }
 

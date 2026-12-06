@@ -5,6 +5,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 
 /**
  * Entité JPA représentant un niveau créé par un joueur pour le mode communautaire
@@ -20,6 +21,8 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "\"PartieModeEditeur\"")
 public class PartieModeEditeur {
+
+    private static final ZoneId FUSEAU_PARIS = ZoneId.of("Europe/Paris");
 
     /** Clé primaire générée automatiquement par PostgreSQL. */
     @Id
@@ -64,12 +67,12 @@ public class PartieModeEditeur {
     public PartieModeEditeur() {
     }
 
-    /** Crée un nouveau niveau communautaire initialisé à la date du jour avec 0 réussite et 0 mention « j'aime ». */
+    /** Crée un nouveau niveau communautaire initialisé à la date du jour (heure de Paris) avec 0 réussite et 0 mention « j'aime ». */
     public PartieModeEditeur(Joueur createur, String titrePartie, String contenuNiveau) {
         this.createur = createur;
         this.titrePartie = titrePartie;
         this.contenuNiveau = contenuNiveau;
-        this.dateCreation = LocalDate.now();
+        this.dateCreation = LocalDate.now(FUSEAU_PARIS);
         this.nbLike = 0L;
         this.tempsMoyen = 0L;
         this.nbReussites = 0L;

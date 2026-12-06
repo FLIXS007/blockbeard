@@ -24,7 +24,6 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/communautaire")
-@CrossOrigin(origins = "*")
 public class CommunautaireController {
 
     private final CommunautaireService communautaireService;

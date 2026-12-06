@@ -23,7 +23,6 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/boutique")
-@CrossOrigin(origins = "*")
 public class BoutiqueController {
 
     private final BoutiqueService boutiqueService;

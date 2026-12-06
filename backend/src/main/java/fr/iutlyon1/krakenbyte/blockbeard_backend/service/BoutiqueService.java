@@ -167,17 +167,20 @@ public class BoutiqueService {
 
         // 2. Déséquipement des autres objets du même type actuellement portés
         for (Possede possede : possedeRepository.findByIdIdPossesseur(request.idJoueur())) {
-            if (Objects.equals(possede.getEquipement().getTypeEquipement(), typeCible)
+            if (!possedeId.equals(possede.getId())
+                    && Objects.equals(possede.getEquipement().getTypeEquipement(), typeCible)
                     && Boolean.TRUE.equals(possede.getEstEquipe())) {
                 possede.setEstEquipe(false);
                 possedeRepository.save(possede);
             }
         }
 
-        // 3. Activation de l'équipement choisi et sauvegarde dans "Possède"
-        objetAEquiper.setEstEquipe(true);
-        Possede sauvegarde = possedeRepository.save(objetAEquiper);
+        // 3. Activation de l'équipement choisi et sauvegarde dans "Possède" (si pas déjà actif)
+        if (!Boolean.TRUE.equals(objetAEquiper.getEstEquipe())) {
+            objetAEquiper.setEstEquipe(true);
+            objetAEquiper = possedeRepository.save(objetAEquiper);
+        }
 
-        return toInventaireResponse(sauvegarde);
+        return toInventaireResponse(objetAEquiper);
     }
 }

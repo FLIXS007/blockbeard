@@ -22,7 +22,6 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/arcade")
-@CrossOrigin(origins = "*")
 public class ArcadeController {
 
     private final ArcadeService arcadeService;

@@ -34,6 +34,8 @@ import java.util.Objects;
 @Service
 public class CommunautaireService {
 
+    private static final int LONGUEUR_MAX_TITRE = 100;
+
     private final PartieModeEditeurRepository partieModeEditeurRepository;
     private final JoueurRepository joueurRepository;
     private final ObjectMapper objectMapper;
@@ -66,7 +68,14 @@ public class CommunautaireService {
     private NiveauEditeurResponse toDetailResponse(PartieModeEditeur niveau) {
         JsonNode contenuJson = null;
         if (niveau.getContenuNiveau() != null && !niveau.getContenuNiveau().isBlank()) {
-            contenuJson = objectMapper.readTree(niveau.getContenuNiveau());
+            try {
+                contenuJson = objectMapper.readTree(niveau.getContenuNiveau());
+            } catch (RuntimeException ex) {
+                throw new ResponseStatusException(
+                        HttpStatus.INTERNAL_SERVER_ERROR,
+                        "Le contenu JSON de ce niveau est illisible."
+                );
+            }
         }
 
         return new NiveauEditeurResponse(
@@ -139,6 +148,13 @@ public class CommunautaireService {
         if (request.titrePartie() == null || request.titrePartie().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le titre du niveau est obligatoire.");
         }
+        String titreNettoye = request.titrePartie().trim();
+        if (titreNettoye.length() > LONGUEUR_MAX_TITRE) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Le titre du niveau ne doit pas dépasser " + LONGUEUR_MAX_TITRE + " caractères."
+            );
+        }
         if (request.contenuNiveau() == null
                 || request.contenuNiveau().isNull()
                 || (!request.contenuNiveau().isObject() && !request.contenuNiveau().isArray())
@@ -159,7 +175,7 @@ public class CommunautaireService {
         // 4. Création et sauvegarde du niveau dans "PartieModeEditeur"
         PartieModeEditeur nouveauNiveau = new PartieModeEditeur(
                 createur,
-                request.titrePartie().trim(),
+                titreNettoye,
                 contenuJson
         );
         PartieModeEditeur sauvegarde = partieModeEditeurRepository.save(nouveauNiveau);
@@ -187,7 +203,7 @@ public class CommunautaireService {
 
     /**
      * Enregistre la réussite d'un joueur sur ce niveau et recalcule automatiquement
-     * le temps moyen de complétion (en secondes).
+     * le temps moyen de complétion (arrondi à la seconde la plus proche).
      */
     @Transactional
     public NiveauEditeurResumeResponse enregistrerReussite(Long idNiveau, ReussiteNiveauRequest request) {
@@ -201,8 +217,10 @@ public class CommunautaireService {
         long nbReussitesActuel = niveau.getNbReussites() != null ? niveau.getNbReussites() : 0L;
         long tempsMoyenActuel = niveau.getTempsMoyen() != null ? niveau.getTempsMoyen() : 0L;
 
-        // Calcul de la nouvelle moyenne pondérée sur l'ensemble des réussites
-        long nouveauTempsMoyen = ((tempsMoyenActuel * nbReussitesActuel) + request.tempsPartie()) / (nbReussitesActuel + 1L);
+        // Calcul de la nouvelle moyenne arrondie sur l'ensemble des réussites
+        long nouveauTempsMoyen = Math.round(
+                ((double) (tempsMoyenActuel * nbReussitesActuel) + request.tempsPartie()) / (nbReussitesActuel + 1L)
+        );
 
         niveau.setNbReussites(nbReussitesActuel + 1L);
         niveau.setTempsMoyen(nouveauTempsMoyen);

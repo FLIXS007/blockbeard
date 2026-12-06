@@ -28,8 +28,8 @@ public class RecompenseQuotidienne {
     @Column(name = "\"idRecompense\"")
     private Long idRecompense;
 
-    /** Joueur concerné (lié à la colonne unique {@code "idJoueur"} de la table Supabase). */
-    @ManyToOne
+    /** Joueur concerné (relation un-à-un via la colonne unique {@code "idJoueur"} de la table Supabase). */
+    @OneToOne
     @JoinColumn(name = "\"idJoueur\"", nullable = false, unique = true)
     private Joueur joueur;
 

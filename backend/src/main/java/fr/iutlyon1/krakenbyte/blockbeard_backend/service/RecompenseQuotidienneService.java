@@ -13,6 +13,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.Optional;
 
@@ -29,7 +30,7 @@ import java.util.Optional;
  * <p>Règles appliquées :
  * <ul>
  *   <li>Barème inspiré de {@code RecompensesQuotidienne.java} (cœur du jeu) : 15, 20, 25, 50, 100, 150, 200.</li>
- *   <li>Une seule récupération par jour calendaire.</li>
+ *   <li>Une seule récupération par jour calendaire (heure de Paris, y compris si le serveur tourne en UTC).</li>
  *   <li>Si le joueur se connecte le lendemain, il avance au jour suivant (retour au jour 1 après le jour 7).</li>
  *   <li>S'il manque au moins une journée complète, la série repart au jour 1.</li>
  * </ul>
@@ -39,6 +40,9 @@ public class RecompenseQuotidienneService {
 
     /** Gains accordés pour chacun des 7 jours consécutifs de connexion. */
     private static final List<Long> BAREME_JOURS = List.of(15L, 20L, 25L, 50L, 100L, 150L, 200L);
+
+    /** Fuseau horaire de référence pour le changement de journée à minuit. */
+    private static final ZoneId FUSEAU_PARIS = ZoneId.of("Europe/Paris");
 
     /** Année et mois fixes utilisés pour ranger le numéro du jour (1 à 7) dans une colonne date SQL. */
     private static final int ANNEE_REFERENCE = 2000;
@@ -135,7 +139,7 @@ public class RecompenseQuotidienneService {
         Optional<RecompenseQuotidienne> optRecompense =
                 recompenseQuotidienneRepository.findFirstByJoueurIdJoueurOrderByIdRecompenseDesc(idJoueur);
 
-        LocalDate aujourdhui = LocalDate.now();
+        LocalDate aujourdhui = LocalDate.now(FUSEAU_PARIS);
         int jourActuel = calculerProchainJour(optRecompense, aujourdhui);
         boolean peutRecuperer = peutRecupererAujourdhui(optRecompense, aujourdhui);
         long soldeActuel = joueur.getPorteMonnaie() != null ? joueur.getPorteMonnaie() : 0L;
@@ -180,7 +184,7 @@ public class RecompenseQuotidienneService {
         Optional<RecompenseQuotidienne> optRecompense =
                 recompenseQuotidienneRepository.findFirstByJoueurIdJoueurOrderByIdRecompenseDesc(request.idJoueur());
 
-        LocalDateTime maintenant = LocalDateTime.now();
+        LocalDateTime maintenant = LocalDateTime.now(FUSEAU_PARIS);
         LocalDate aujourdhui = maintenant.toLocalDate();
 
         // 3. Blocage si le joueur a déjà pris sa récompense aujourd'hui

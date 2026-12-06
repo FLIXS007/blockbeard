@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/api/recompenses")
-@CrossOrigin(origins = "*")
 public class RecompenseQuotidienneController {
 
     private final RecompenseQuotidienneService recompenseQuotidienneService;

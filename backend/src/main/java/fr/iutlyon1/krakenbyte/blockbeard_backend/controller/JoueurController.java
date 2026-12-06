@@ -19,7 +19,6 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/joueurs")
-@CrossOrigin(origins = "*")
 public class JoueurController {
 
     private final JoueurService joueurService;

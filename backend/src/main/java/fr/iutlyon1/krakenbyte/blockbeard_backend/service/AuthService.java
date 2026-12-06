@@ -24,12 +24,17 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class AuthService {
 
-    private final JoueurRepository joueurRepository;
-    // Outil de chiffrement irréversible BCrypt (ajoute automatiquement un sel aléatoire par mot de passe)
-    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    /** Expression simple garantissant une adresse de la forme {@code nom@domaine.extension}. */
+    private static final String FORMAT_EMAIL = "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$";
+    private static final int LONGUEUR_MAX_MOT_DE_PASSE = 72;
 
-    public AuthService(JoueurRepository joueurRepository) {
+    private final JoueurRepository joueurRepository;
+    // Composant de chiffrement irréversible BCrypt injecté depuis WebConfig
+    private final BCryptPasswordEncoder passwordEncoder;
+
+    public AuthService(JoueurRepository joueurRepository, BCryptPasswordEncoder passwordEncoder) {
         this.joueurRepository = joueurRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     /** Convertit une entité {@link Joueur} en réponse publique sans données sensibles. */
@@ -65,15 +70,18 @@ public class AuthService {
         String pseudo = request.pseudo().trim();
         String email = request.email().trim().toLowerCase();
 
-        // 3. Vérification des règles de format (en accord avec les contraintes de la base Supabase)
+        // 3. Vérification des règles de format (en accord avec les contraintes de la base Supabase et BCrypt)
         if (pseudo.length() > 15) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le pseudo ne doit pas dépasser 15 caractères.");
         }
-        if (!email.contains("@")) {
+        if (!email.matches(FORMAT_EMAIL)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "L'adresse e-mail n'est pas valide.");
         }
         if (request.password().length() < 6) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le mot de passe doit contenir au moins 6 caractères.");
+        }
+        if (request.password().length() > LONGUEUR_MAX_MOT_DE_PASSE) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Le mot de passe ne doit pas dépasser 72 caractères.");
         }
 
         // 4. Vérification de l'unicité du pseudo et de l'adresse électronique en base
