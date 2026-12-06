@@ -1,0 +1,316 @@
+@font-face {
+  font-family: "Big Text Pixel";
+  src: url("../../public/fonts/Big-Text-Pixel.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Porto Buena";
+  src: url("../../public/fonts/Porto_Buena.otf") format("opentype");
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.page-boutique {
+  min-height: 100vh;
+  background-color: #2f809b;
+  background-image: url("../../public/asset/Boutique/fond.png");
+  background-repeat: repeat;
+  background-size: 1679px 937px;
+  image-rendering: pixelated;
+  animation: defilement-fond 25s linear infinite;
+  font-family: "Big Text Pixel", "Porto Buena", sans-serif;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+@keyframes defilement-fond {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 1679px 937px;
+  }
+}
+
+.scene-boutique {
+  width: min(1220px, 95vw);
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 16px 32px;
+}
+
+/* --- En-tête : Retour | Onglets Sprites | Solde --- */
+.boutique-entete {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.bouton-retour {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+.bouton-retour img {
+  display: block;
+  height: 48px;
+  width: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 3px 0 #1b2624);
+}
+
+.bouton-retour:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.boutique-onglets {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+.onglet-boutique {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+.onglet-boutique img {
+  display: block;
+  width: 230px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Compense la marge transparente autour de btnArmeChoisi.png */
+.onglet-boutique.actif img {
+  transform: scale(1.38);
+}
+
+.onglet-boutique:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.solde-conteneur {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Porto Buena", sans-serif;
+  font-size: 1.7rem;
+  font-weight: bold;
+  color: #f3a26d;
+  text-shadow: 3px 3px 0 #233330;
+}
+
+.icone-monnaie {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 #1b2624);
+}
+
+.ligne-prix .icone-monnaie {
+  width: 24px;
+  height: 24px;
+}
+
+.message-boutique {
+  text-align: center;
+  min-height: 1.4em;
+  font-family: "Porto Buena", sans-serif;
+  font-size: 1.1rem;
+  color: #ffe89e;
+  text-shadow: 2px 2px 0 #1b2624;
+  margin: 8px 0;
+}
+
+/* --- Grille des 3 cartes d'équipements --- */
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  gap: 34px;
+  align-items: stretch;
+  margin-top: 8px;
+}
+
+.carte-article {
+  position: relative;
+  min-height: 460px;
+  background-color: #b87a5e;
+  background-image: url("../../public/asset/Boutique/Panneau.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: pixelated;
+  border: none;
+  box-shadow: 0 10px 0 rgba(24, 38, 46, 0.45);
+  padding: 28px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.15s ease;
+}
+
+.carte-article:hover {
+  transform: translateY(-4px);
+}
+
+/* Badge de rareté en sprite (Rare.png, epique.png, Pirate.png) */
+.badge-rarete-sprite {
+  align-self: flex-start;
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.rarete-rare .badge-rarete-sprite {
+  filter: drop-shadow(0 0 10px rgba(84, 114, 255, 0.85));
+}
+
+.rarete-epique .badge-rarete-sprite {
+  filter: drop-shadow(0 0 12px rgba(235, 64, 255, 0.9));
+}
+
+.rarete-pirate .badge-rarete-sprite {
+  filter: drop-shadow(0 0 14px rgba(255, 210, 64, 0.95));
+}
+
+/* Zone centrale de l'objet */
+.visuel-article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  margin: auto 0;
+}
+
+.visuel-article img {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.rarete-rare .visuel-article img {
+  filter: drop-shadow(0 0 14px rgba(105, 145, 255, 0.95));
+}
+
+.rarete-epique .visuel-article img {
+  filter: drop-shadow(0 0 16px rgba(235, 75, 255, 0.95));
+}
+
+.rarete-pirate .visuel-article img {
+  filter: drop-shadow(0 0 18px rgba(255, 215, 65, 0.95));
+}
+
+.nom-article {
+  font-size: 1.1rem;
+  color: #fff6dc;
+  text-shadow: 2px 2px 0 #3c2218;
+}
+
+.description-article {
+  font-family: "Porto Buena", sans-serif;
+  font-size: 0.9rem;
+  color: #3c2218;
+  background: rgba(255, 236, 200, 0.55);
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+
+/* Pied de carte : Prix + Bouton Sprite ACHETER */
+.pied-article {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ligne-prix {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Porto Buena", sans-serif;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #233330;
+}
+
+.ligne-prix.insuffisant {
+  color: #ff2b2b;
+}
+
+.bouton-action-carte {
+  width: 86%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+.bouton-action-carte img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 0 #1b2624);
+}
+
+.bouton-action-carte:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.bouton-action-carte:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+@media (max-width: 900px) {
+  .boutique-entete {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .bouton-retour,
+  .solde-conteneur {
+    justify-self: center;
+  }
+
+  .grille-cartes {
+    grid-template-columns: 1fr;
+  }
+}

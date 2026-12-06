@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlockBeard - Boutique</title>
+  <link rel="stylesheet" href="src/ui/styleBoutique.css">
+  <script src="src/ui/authGuard.js" defer></script>
+  <script src="src/ui/boutique.js" defer></script>
+</head>
+<body class="page-boutique">
+  <main class="scene-boutique">
+
+    <header class="boutique-entete">
+      <a href="accueil.html" class="bouton-retour" id="btn-retour-accueil"><img src="public/asset/Boutique/iconeRetour.png" alt="Retour" /></a>
+
+      <nav class="boutique-onglets" aria-label="Catégories de la boutique">
+        <button type="button" class="onglet-boutique actif" data-categorie="arme">
+          <img id="img-onglet-arme" src="public/asset/Boutique/btnArmeChoisi.png" alt="Armes">
+        </button>
+        <button type="button" class="onglet-boutique" data-categorie="gadget">
+          <img id="img-onglet-gadget" src="public/asset/Boutique/btnGadget.png" alt="Gadgets">
+        </button>
+        <button type="button" class="onglet-boutique" data-categorie="cosmetique">
+          <img id="img-onglet-cosmetique" src="public/asset/Boutique/btnSkin.png" alt="Skins">
+        </button>
+      </nav>
+
+      <div class="solde-conteneur">
+        <img src="public/asset/Boutique/Diamond.png" alt="Gemmes" class="icone-monnaie">
+        <span id="solde-joueur" class="valeur-solde">0</span>
+      </div>
+    </header>
+
+    <p id="message-boutique" class="message-boutique"></p>
+
+    <section id="grille-cartes-boutique" class="grille-cartes">
+    </section>
+
+  </main>
+</body>
+</html>
